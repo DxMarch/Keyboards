@@ -1,3 +1,14 @@
+## Kanata (main setup)
+
+Repo: https://github.com/jtroo/kanata
+
+1. Download the Windows binaries from the [releases page](https://github.com/jtroo/kanata/releases). I use `kanata_windows_gui_winIOv2_cmd_allowed_x64.exe`, which runs in the system tray.
+2. Put [kanata.kbd](Kanata/kanata.kbd) in the same folder as the `.exe`.
+3. Set Windows to the standard Norwegian layout.
+4. Start the `.exe`.
+
+Force exit: left Ctrl + Space + Escape.
+
 ## Windows KLC
 Microsoft Keyboard Layout Creator is a first party solution for windows. Unfortunately I had some issues with it. To fix these issues I have made som Autohotkey scripts.
 

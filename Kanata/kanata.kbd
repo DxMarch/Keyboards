@@ -1,0 +1,57 @@
+;; Norwegian Colemak, with QWERTY shortcuts and a Caps Lock symbol layer.
+;; Windows must be set to the standard Norwegian (QWERTY) layout.
+;;
+;; Emergency exit: hold left Ctrl + Space + Escape (physical keys).
+;;
+;; Kanata names keys by their US position. On a Norwegian ISO keyboard:
+;;   [ = Å     ; = Ø     ' = Æ     nubs = the < > key next to left Shift
+
+(defcfg
+  process-unmapped-keys yes
+  ;; Drop the fake left Ctrl that Windows sends together with AltGr.
+  windows-altgr cancel-lctl-press
+)
+
+;; Physical keys handled by this config. Every layer follows this order.
+(defsrc
+        q    w    e    r    t    y    u    i    o    p    [
+  caps  a    s    d    f    g    h    j    k    l    ;    '
+  nubs  z    x    c    v    b    n    m
+  lctl  lmet lalt ralt rmet rctl kp.
+)
+
+;; Modifiers also switch to QWERTY while held. Shift is deliberately absent.
+(defalias
+  lct (multi lctl (layer-while-held qwerty))
+  rct (multi rctl (layer-while-held qwerty))
+  lal (multi lalt (layer-while-held qwerty))
+  agr (multi ralt (layer-while-held qwerty))
+  lwi (multi lmet (layer-while-held qwerty))
+  rwi (multi rmet (layer-while-held qwerty))
+  cap (layer-while-held symbols)
+)
+
+;; The first layer is the default one.
+(deflayer colemak
+        q    w    f    p    b    j    l    u    y    ;    '
+  @cap  a    r    s    t    g    m    n    e    i    o    [
+  z     x    c    d    v    nubs k    h
+  @lct  @lwi @lal @agr @rwi @rct .
+)
+
+;; _ means "use the layer below".
+(deflayer qwerty
+        q    w    e    r    t    y    u    i    o    p    [
+  _     a    s    d    f    g    h    j    k    l    ;    '
+  nubs  z    x    c    v    b    n    m
+  _     _    _    _    _    _    _
+)
+
+;; Hold Caps Lock. RA- means AltGr, so RA-7 types { on a Norwegian layout.
+;;   E = [    R = ]    D = {    F = }
+(deflayer symbols
+        _    _    RA-8 RA-9 _    _    _    _    _    _    _
+  _     _    _    RA-7 RA-0 _    _    _    _    _    _    _
+  _     _    _    _    _    _    _    _
+  _     _    _    _    _    _    _
+)
