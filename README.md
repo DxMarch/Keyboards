@@ -55,5 +55,9 @@ On **Wayland**:
 Set input source/layout variant in your desktop/compositor keyboard settings
 (e.g. “Norwegian (no dead keys)”).
 
+## Karabiner-Elements (macOS)
+
+See [karabiner.md](karabiner-elements/karabiner.md).
+
 ## Autohotkey
 It is also possible to use AHK to fully customize the layout, but I found it to be a bit slow and sometimes the keys wouldn't be converted.
